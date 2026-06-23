@@ -1,0 +1,83 @@
+1. Find the number of ways to move a ball out of a grid boundary in exactly N.steps.
+
+def dfs(row, col, steps):
+if (row, col, steps) in dp:
+return dp[(row, col, steps)]
+if row < 0 or row >= m or col < 0 or col >= n:
+return 1 if steps == N else 0
+        if steps == N:
+            return 0
+        paths = (
+            dfs(row + 1, col, steps + 1) +
+            dfs(row - 1, col, steps + 1) +
+            dfs(row, col + 1, steps + 1) +
+            dfs(row, col - 1, steps + 1)
+        )
+
+        dp[(row, col, steps)] = paths
+        return paths
+    return dfs(startRow, startColumn, 0)
+m = 2
+n = 2
+N = 2
+startRow = 0
+startColumn = 0
+
+print("Number of ways:", findPaths(m, n, N, startRow, startColumn))
+
+
+
+2. Implement Insertion Sort and analyze its behavior with duplicate elements.
+def insertion_sort(arr):
+    for i in range(1, len(arr)):
+        key = arr[i]
+        j = i - 1
+
+        while j >= 0 and arr[j] > key:
+            arr[j + 1] = arr[j]
+            j -= 1
+
+        arr[j + 1] = key
+
+    return arr
+
+arr = [5, 3, 8, 3, 9, 1, 5]
+
+print("Original Array:", arr)
+print("Sorted Array:", insertion_sort(arr))
+
+
+3.Implement the Meet-in-the-Middle Technique to find a subset whose sum is
+closest to a target.
+
+from itertools import combinations
+
+arr = [3, 7, 2, 5]
+target = 10
+
+mid = len(arr) // 2
+left = arr[:mid]
+right = arr[mid:]
+
+L = [sum(c) for i in range(len(left)+1) for c in combinations(left, i)]
+R = [sum(c) for i in range(len(right)+1) for c in combinations(right, i)]
+
+ans = min(abs(target - (x + y)) for x in L for y in R)
+
+print("Closest Difference:", ans)
+
+
+4.Find the Longest Substring Without Repeating Characters using Dynamic
+Programming.
+s = "abcabcbb"
+seen = ""
+max_len = 0
+
+for ch in s:
+    while ch in seen:
+        seen = seen[1:]
+
+    seen += ch
+    max_len = max(max_len, len(seen))
+
+print("Length:", max_len)
